@@ -14,7 +14,7 @@ interface EditorPageProps {
 export default function EditorPage({ params }: EditorPageProps) {
   const { projectId } = use(params);
   const { projects, activeProject, setActiveProject } = useProjectStore();
-  const { selectedPageId, setSelectedPageId } = useCanvasStore();
+  const { setSelectedPageId } = useCanvasStore();
 
   useEffect(() => {
     const project = projects.find((p) => p.id === projectId) || null;

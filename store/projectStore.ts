@@ -54,11 +54,42 @@ const mockProjects: Project[] = [
               children: [],
             },
             {
-              id: "hero-cta",
-              type: "button",
-              name: "CTA Button",
-              props: { text: "View Portfolio", className: "px-6 py-3 bg-indigo-600 text-white rounded-lg shadow-md hover:bg-indigo-700 transition" },
-              children: [],
+              id: "hero-layout-row",
+              type: "row",
+              name: "Hero Layout Row",
+              props: { className: "mt-4 items-center justify-between" },
+              children: [
+                {
+                  id: "cta-col",
+                  type: "column",
+                  name: "CTA Column",
+                  props: { className: "justify-center items-start gap-4" },
+                  children: [
+                    {
+                      id: "hero-cta",
+                      type: "button",
+                      name: "CTA Button",
+                      props: { text: "View Portfolio", className: "px-6 py-3 bg-indigo-600 text-white rounded-lg shadow-md hover:bg-indigo-700 transition" },
+                      children: [],
+                    }
+                  ]
+                },
+                {
+                  id: "media-col",
+                  type: "column",
+                  name: "Media Column",
+                  props: { className: "items-center" },
+                  children: [
+                    {
+                      id: "hero-image",
+                      type: "image",
+                      name: "Hero Image",
+                      props: { src: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80", alt: "Dashboard Abstract Layout Graphic", className: "h-32 w-48 rounded-lg" },
+                      children: [],
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
