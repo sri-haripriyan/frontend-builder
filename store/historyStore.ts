@@ -4,7 +4,7 @@ import { ComponentNode } from "@/types/builder";
 interface HistoryState {
   past: ComponentNode[];
   future: ComponentNode[];
-  
+
   // Actions
   recordState: (currentState: ComponentNode) => void;
   undo: (currentState: ComponentNode) => ComponentNode | null;
@@ -23,7 +23,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
   recordState: (currentState) => {
     // Perform a deep copy of the tree to prevent mutated references in the history stack
     const stateSnapshot = JSON.parse(JSON.stringify(currentState));
-    
+
     set((state) => {
       const newPast = [...state.past, stateSnapshot];
       if (newPast.length > MAX_HISTORY) {

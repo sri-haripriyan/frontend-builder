@@ -81,7 +81,7 @@ export function removeNode(
 export function updateNodeProps(
   root: ComponentNode,
   id: string,
-  newProps: Record<string, any>
+  newProps: Record<string, unknown>
 ): ComponentNode {
   if (root.id === id) {
     return {
