@@ -54,6 +54,7 @@ export const RowRegistryEntry: RegistryEntry = {
     justify: "start",
     align: "center",
   },
+  allowedChildren: ["column"],
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   render: RowComponent as any,
 };

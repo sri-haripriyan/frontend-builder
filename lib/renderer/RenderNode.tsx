@@ -6,6 +6,7 @@ import { componentRegistry } from "./registry";
 import { useRenderContext } from "./RenderContext";
 import { cn } from "@/lib/utils";
 import { AlertCircle } from "lucide-react";
+import DraggableCanvasNode from "@/builder/components/DraggableCanvasNode";
 
 interface RenderNodeProps {
   node: ComponentNode;
@@ -24,12 +25,23 @@ export const RenderNode: React.FC<RenderNodeProps> = ({ node }) => {
   // Find component in registry
   const definition = componentRegistry.get(node.type);
 
+  const acceptsChildren = !!definition.allowedChildren;
+
   // Recursively map child nodes to elements
-  const childElements = node.children && node.children.length > 0
+  let childElements = node.children && node.children.length > 0
     ? node.children.map((child) => (
         <RenderNode key={child.id} node={child} />
       ))
     : undefined;
+
+  // If container is empty in editor mode, display a nice placeholder
+  if (interactive && acceptsChildren && (!node.children || node.children.length === 0)) {
+    childElements = (
+      <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center py-8 border border-dashed border-slate-800/50 rounded bg-slate-950/30">
+        Drop components here
+      </div>
+    ) as any;
+  }
 
   // 1. Handle Unregistered Fallback
   if (!definition) {
@@ -55,7 +67,7 @@ export const RenderNode: React.FC<RenderNodeProps> = ({ node }) => {
     );
   }
 
-  // 3. Render in Editor Canvas (Wrapped with controls)
+  // 3. Render in Editor Canvas (Wrapped with DraggableCanvasNode wrapper)
   const isSelected = selectedNodeId === node.id;
   const isHovered = hoveredNodeId === node.id;
 
@@ -81,31 +93,18 @@ export const RenderNode: React.FC<RenderNodeProps> = ({ node }) => {
   };
 
   return (
-    <div
-      onClick={handleClick}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className={cn(
-        "relative transition-all duration-150 rounded-lg",
-        isSelected 
-          ? "outline outline-2 outline-indigo-600 outline-offset-1 ring-2 ring-indigo-600/30 bg-indigo-500/[0.01]" 
-          : isHovered 
-            ? "outline outline-1 outline-indigo-400/80 outline-offset-1 bg-slate-900/[0.02]" 
-            : "hover:outline hover:outline-1 hover:outline-slate-800/40 bg-transparent"
-      )}
+    <DraggableCanvasNode
+      node={node}
+      acceptsChildren={acceptsChildren}
+      onSelect={handleClick}
+      onHover={(e, hovered) => (hovered ? handleMouseEnter(e) : handleMouseLeave(e))}
+      isSelected={isSelected}
+      isHovered={isHovered}
     >
-      {/* Node label overlay for layout hierarchy */}
-      {(isSelected || isHovered) && (
-        <span className="absolute -top-2.5 left-2 z-10 text-[9px] font-bold bg-indigo-600 text-white px-1.5 py-0.5 rounded leading-none select-none uppercase tracking-widest shadow-sm shadow-indigo-600/10">
-          {node.name}
-        </span>
-      )}
-      
-      {/* Render Component */}
       <RenderComponent id={node.id} props={node.props}>
         {childElements}
       </RenderComponent>
-    </div>
+    </DraggableCanvasNode>
   );
 };
 

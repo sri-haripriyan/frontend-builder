@@ -37,6 +37,7 @@ export const ContainerRegistryEntry: RegistryEntry = {
   defaultProps: {
     className: "w-full p-6 bg-slate-900/30 border border-slate-900 rounded-xl",
   },
+  allowedChildren: ["container", "text", "button", "image", "row", "column"],
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   render: ContainerComponent as any,
 };

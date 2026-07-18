@@ -5,6 +5,7 @@ import { useProjectStore } from "@/store/projectStore";
 import { useCanvasStore } from "@/store/canvasStore";
 import { useSelectionStore } from "@/store/selectionStore";
 import { ComponentNode } from "@/types/builder";
+import DraggablePaletteItem from "./DraggablePaletteItem";
 import { 
   Square, 
   Type, 
@@ -139,27 +140,15 @@ export default function Sidebar() {
                 </h4>
                 
                 <div className="grid grid-cols-1 gap-2">
-                  {group.items.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={item.type}
-                        className="group flex items-center gap-3 p-2.5 bg-slate-900/30 hover:bg-indigo-950/20 border border-slate-900/80 hover:border-indigo-500/30 rounded-lg cursor-grab active:cursor-grabbing transition duration-150"
-                      >
-                        <div className="p-2 bg-slate-900 border border-slate-800 group-hover:bg-indigo-600 group-hover:text-white rounded-md text-slate-400 transition">
-                          <Icon size={16} />
-                        </div>
-                        <div>
-                          <h5 className="text-xs font-semibold text-slate-200 group-hover:text-indigo-300 transition">
-                            {item.name}
-                          </h5>
-                          <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">
-                            {item.desc}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
+                  {group.items.map((item) => (
+                    <DraggablePaletteItem
+                      key={item.type}
+                      type={item.type}
+                      name={item.name}
+                      icon={item.icon}
+                      desc={item.desc}
+                    />
+                  ))}
                 </div>
               </div>
             ))}

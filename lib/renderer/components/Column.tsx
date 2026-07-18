@@ -53,6 +53,7 @@ export const ColumnRegistryEntry: RegistryEntry = {
     justify: "start",
     align: "stretch",
   },
+  allowedChildren: ["container", "text", "button", "image", "row", "column"],
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   render: ColumnComponent as any,
 };
