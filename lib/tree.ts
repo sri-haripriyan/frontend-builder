@@ -3,29 +3,53 @@ import { ComponentNode } from "@/types/builder";
 /**
  * Traverses the tree to find a node by its unique ID.
  */
-export function findNodeById(node: ComponentNode, id: string): ComponentNode | null {
-  if (node.id === id) {
-    return node;
-  }
-  for (const child of node.children) {
-    const found = findNodeById(child, id);
+export function findNode(root: ComponentNode, id: string): ComponentNode | null {
+  if (root.id === id) return root;
+  for (const child of root.children) {
+    const found = findNode(child, id);
     if (found) return found;
   }
   return null;
 }
 
+// Keep findNodeById as an alias for backwards compatibility
+export const findNodeById = findNode;
+
 /**
- * Immutably adds a node to a target parent node within the tree.
+ * Resolves the direct parent node of a child node.
  */
-export function addNode(
+export function findParent(root: ComponentNode, childId: string): ComponentNode | null {
+  if (root.children.some((c) => c.id === childId)) {
+    return root;
+  }
+  for (const child of root.children) {
+    const parent = findParent(child, childId);
+    if (parent) return parent;
+  }
+  return null;
+}
+
+/**
+ * Determines if childId is a descendant of parentId in the tree.
+ */
+export function isDescendant(root: ComponentNode, parentId: string, childId: string): boolean {
+  const parentNode = findNode(root, parentId);
+  if (!parentNode) return false;
+  return findNode(parentNode, childId) !== null && parentId !== childId;
+}
+
+/**
+ * Immutably inserts a node into a target parent node within the tree at a specified index.
+ */
+export function insertNode(
   root: ComponentNode,
   parentId: string,
-  newNode: ComponentNode,
+  node: ComponentNode,
   index?: number
 ): ComponentNode {
   if (root.id === parentId) {
     const newChildren = [...root.children];
-    const nodeToAdd = { ...newNode, parentId };
+    const nodeToAdd = { ...node, parentId };
     
     if (typeof index === "number" && index >= 0 && index <= newChildren.length) {
       newChildren.splice(index, 0, nodeToAdd);
@@ -38,9 +62,12 @@ export function addNode(
 
   return {
     ...root,
-    children: root.children.map((child) => addNode(child, parentId, newNode, index)),
+    children: root.children.map((child) => insertNode(child, parentId, node, index)),
   };
 }
+
+// Keep addNode as an alias for compatibility
+export const addNode = insertNode;
 
 /**
  * Immutably removes a node from the tree by its ID.
@@ -117,5 +144,5 @@ export function moveNode(
   }
 
   // 2. Add the removed node to the target parent at the specified index
-  return addNode(treeWithRemoved, targetParentId, removedNode, index);
+  return insertNode(treeWithRemoved, targetParentId, removedNode, index);
 }

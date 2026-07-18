@@ -21,6 +21,7 @@ export default function Canvas() {
 
   // Viewport framing sizes based on zoom and device selector
   const deviceWidth = viewport.device === "mobile" ? "375px" : viewport.device === "tablet" ? "768px" : "100%";
+  const deviceHeight = viewport.device === "mobile" ? "812px" : viewport.device === "tablet" ? "1024px" : "100%";
   const isDesktop = viewport.device === "desktop";
 
   return (
@@ -33,11 +34,12 @@ export default function Canvas() {
           transform: `scale(${viewport.scale / 100})`,
           transformOrigin: "top center",
           width: deviceWidth,
-          transition: "transform 0.15s ease-out, width 0.3s ease-out"
+          height: deviceHeight,
+          transition: "transform 0.15s ease-out, width 0.3s ease-out, height 0.3s ease-out"
         }}
         className={cn(
           "bg-background text-foreground flex flex-col shadow-2xl relative border border-slate-900 rounded-xl overflow-hidden",
-          isDesktop ? "w-full max-w-5xl" : ""
+          isDesktop ? "w-full max-w-5xl h-full" : ""
         )}
       >
         {/* Simulated Browser Title Bar Header */}
@@ -56,7 +58,7 @@ export default function Canvas() {
         )}
 
         {/* Dynamic visual page container node */}
-        <div className="flex-1 bg-slate-950 p-6 min-h-[600px] text-slate-300">
+        <div className="flex-1 bg-slate-950 p-6 overflow-y-auto custom-scrollbar text-slate-300 min-h-full">
           {currentPage ? (
             <RenderContextProvider
               value={{
